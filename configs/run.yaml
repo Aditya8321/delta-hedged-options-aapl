@@ -1,0 +1,39 @@
+data:
+  ticker: "AAPL"
+  start: "2010-01-01"
+  end: null
+  cache_path: "data/raw/aapl_adj_close.csv"
+
+option:
+  kind: "call"                 # "call" or "put"
+  strike_mode: "atm"           # v1: ATM each roll date
+  maturity_days: 30            # roll to ~30D option
+  contract_multiplier: 100     # standard equity option
+  position_contracts: 1        # long 1 contract
+  iv_method: "ewma_realized"   # reconstructed IV proxy from realized vol
+  iv_lookback: 60              # realized vol lookback (trading days)
+  iv_ewma_span: 20             # EWMA smoothing for IV proxy
+  iv_floor: 0.10               # avoid nonsense near 0
+  iv_cap: 1.50                 # cap to avoid blowups
+  iv_multiplier: 1.10          # IV premium vs realized (proxy)
+  target_ann_vol: 0.10        # target annualized vol for position sizing
+
+rates:
+  rf_annual: 0.03              # constant risk-free rate (annual)
+
+hedge:
+  hedge_frequency: "D"         # "D" daily, "W-FRI" weekly, or "ME" month-end
+  delta_lag_days: 0            # 0 = hedge using today’s delta for next day (standard)
+
+costs:
+  stock_cost_bps: 1.0          # stock trading cost per $ traded
+  option_cost_bps: 5.0         # option trading cost per option notional traded
+  option_roll_cost_bps: 10.0   # extra roll friction (optional realism)
+
+backtest:
+  initial_capital: 100000
+  annualization: 252
+
+
+outputs:
+  base_dir: "outputs"
